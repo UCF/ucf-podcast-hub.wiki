@@ -3,4 +3,4 @@ The UCF-Podcast-Hub is a Firebase-backed, React application built to display a v
 - [Local Development Setup](Local-Development-Setup)
 - [Firebase Console Setup](Firebase-Tools)
 - [Deployment Processes and Scripts](GitHub-Deployment-Process)
-- Application Use
+- [Using the Application](Using-the-Podcast-Hub)
