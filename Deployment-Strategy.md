@@ -14,11 +14,9 @@ This documentation will layout the process by which we will utilize these servic
 
 ## Creating the Project
 
-From within the [Firebase Console](https://console.firebase.google.com), you'll want to click on the large "Create a project" button and follow the prompts. Since we're creating a DEV project to begin with, we might want to include "DEV" in the name of the project: UCF-Music-Library-DEV, for example.
+From within the [Firebase Console](https://console.firebase.google.com), you'll want to click on the large "Create a project" button and follow the prompts. Since we're creating a DEV project to begin with, we might want to include "DEV" in the name of the project: UCF-Podcast-Hub-DEV, for example.
 
 Once we've decided on a name, we need to decide if this project needs Google analytics enabled. This is a question for our SEO specialists on the team, but is probably not necessary for a DEV project. However, the application code has to account for analytics not being enabled on a project. For now, we can uncheck the toggle and go ahead and create the project. It will take a few moments, but once it id finished, you should be able to move forward to the Project Dashboard.
-
-
 
 ## Creating a Firestore Database
 
@@ -43,3 +41,30 @@ Enabling hosting is very simple. Again, we'll find the service on the left "Buil
 ## Web Application
 
 From the Project Settings, there is a dialog at the bottom of the screen that allows for the creation of an Android, Apple or Web project. Choose the web application, name it appropriately, and then complete the dialog to create the application.
+
+Once the project is created, a JavaScript snippet will appear on the screen with instructions on how to get a project started using the Firebase SDK. These values are important to the developer building the application out, as it's what's used to connect to the services we just created. The values can always be retrieved from the Firebase console, but it is probably a good idea to store them separately in our secrets management tool.
+
+```js
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional\
+const firebaseConfig = {
+  apiKey: "*********************************",
+  authDomain: "<some-url>.firebaseapp.com",
+  projectId: "<the-name-of-your-project>",
+  storageBucket: "<the-name-of-your-project>.firebasestorage.app",
+  messagingSenderId: "***************",
+  appId: "*:**************:web:***********************",
+  measurementId: "<Your-Google-Analytics-Property-ID"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+```
